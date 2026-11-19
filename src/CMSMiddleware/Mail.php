@@ -21,23 +21,37 @@ class Mail
 
     public static function spooler(): callable
     {
-        return function ($subject, $to, $from, $body): void {
+        return function ($subject, $from, $to, $body): void {
             Spooler::addMail(
                 $subject,
-                $to,
                 $from,
+                $to,
                 $body
+            );
+        };
+    }
+
+    public static function spoolerHtml(): callable
+    {
+        return function ($subject, $from, $to, $body, $htmlBody): void {
+            Spooler::addMail(
+                $subject,
+                $from,
+                $to,
+                $body,
+                [],
+                $htmlBody
             );
         };
     }
 
     public static function asyncsend(): callable
     {
-        return function ($subject, $to, $from, $body): void {
+        return function ($subject, $from, $to, $body): void {
             AsyncSend::addMail(
                 $subject,
-                $to,
                 $from,
+                $to,
                 $body
             );
         };
@@ -51,6 +65,7 @@ class Mail
         $result['mail'] = SMTP::get();
         $result['email'] = self::fn();
         $result['spooler'] = self::spooler();
+        $result['spoolerHtml'] = self::spoolerHtml();
         $result['asyncmail'] = self::asyncsend();
     }
 }

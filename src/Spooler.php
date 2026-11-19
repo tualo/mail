@@ -39,10 +39,10 @@ class Spooler
         self::$initialised = true;
     }
 
-    public static function addMail($subject, $from, $to, $message, $attachments = [])
+    public static function addMail($subject, $from, $to, $message, $attachments = [], $htmlBody = '')
     {
         self::init();
-        self::$messages[] = ['subject' => $subject, 'from' => $from, 'to' => $to, 'message' => $message, 'attachments' => $attachments];
+        self::$messages[] = ['subject' => $subject, 'from' => $from, 'to' => $to, 'message' => $message, 'attachments' => $attachments, 'htmlBody' => $htmlBody];
     }
 
     public static function send()
@@ -88,8 +88,15 @@ class Spooler
                 $mail->setFrom($message['from']);
                 $mail->addAddress($message['to']);
                 $mail->Subject = $message['subject'];
-                $mail->isHTML(false);
-                $mail->Body    = $message['message'];
+
+                if ($message['htmlBody'] != '') {
+                    $mail->isHTML(true);
+                    $mail->Body    = $message['htmlBody'];
+                    $mail->AltBody = $message['message'];
+                } else {
+                    $mail->isHTML(false);
+                    $mail->Body    = $message['message'];
+                }
 
                 foreach ($message['attachments'] as $attachment) {
                     $mail->addAttachment($attachment['path'], $attachment['name']);
