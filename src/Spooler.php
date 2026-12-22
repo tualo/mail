@@ -111,6 +111,7 @@ class Spooler
             }
         } catch (\PHPMailer\PHPMailer\Exception $e) {
             //echo "<b> FEHLER</b><br/>".PHP_EOL;
+            App::logger('mail')->error('PHPMailer send failed', ['recipient' => $message['to'], 'subject' => $message['subject'], 'error' => $e->getMessage()]);
         }
     }
 }
