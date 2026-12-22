@@ -101,9 +101,11 @@ class Spooler
                 foreach ($message['attachments'] as $attachment) {
                     $mail->addAttachment($attachment['path'], $attachment['name']);
                 }
+                App::logger('mail')->info('Sending mail', ['recipient' => $message['to'], 'subject' => $message['subject']]);
 
                 if (!$mail->send()) {
                     //echo "<b> FEHLER</b><br/>".PHP_EOL;
+                    App::logger('mail')->error('Mail send failed', ['recipient' => $message['to'], 'subject' => $message['subject'], 'error' => $mail->ErrorInfo]);
                 } else {
                 }
             }
