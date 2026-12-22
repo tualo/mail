@@ -86,7 +86,11 @@ class Spooler
                 }
 
                 $mail->setFrom($message['from']);
-                $mail->addAddress($message['to']);
+                // wenn to mehr als ein Empfänger, dann alle hinzufügen
+                $recipients = explode(';', $message['to']);
+                foreach ($recipients as $recipient) {
+                    $mail->addAddress(trim($recipient));
+                }
                 $mail->Subject = $message['subject'];
 
                 if ($message['htmlBody'] != '') {
